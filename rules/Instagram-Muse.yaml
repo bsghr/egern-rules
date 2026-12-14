@@ -1,0 +1,95 @@
+# NAME: Instagram + Muse + WhatsApp (Egern)
+# 覆盖: Instagram、Muse、WhatsApp、Meta AI,以及共用的 Meta 登录/CDN 基础设施
+# 设计: 以 domain_suffix 为主,新子域名自动命中,不靠堆几百条精确域名;
+#       只收 encore 实际使用的服务,不含 Threads / Oculus / Messenger。
+#       不用 domain_keyword(避免误伤);不收 Stripe、Google Fonts 等全网通用
+#       服务域名;不收整段云厂商网段(会误劫持无关流量)。
+# 来源: Repcz/Tool Egern Facebook.yaml、VPSDance/ai-proxy-rules meta-ai.yaml、
+#       MetaCubeX/meta-rules-dat geosite、Muse 网页 CSP 与官方扩展域名清单,
+#       经人工合并精简,2026-12-14 整理。
+# 用法: 在 Egern 配置 rules 中引用本文件 raw 直链,指向 LAX 策略组:
+#   rules:
+#     - rule_set:
+#         match: "https://raw.githubusercontent.com/bsghr/egern-rules/main/rules/Instagram-Muse.yaml"
+#         policy: LAX
+#         update_interval: 86400
+
+no_resolve: true
+
+domain_set:
+  # Muse 边缘服务(精确域名,避免后缀误伤同平台其他站点)
+  - meta-ohttp-config-prod.fastly-edge.com
+  - meta-ohttp-relay-prod.fastly-edge.com
+  - hatch.club
+  - node.hatch.one
+  - fbcdn-a.akamaihd.net
+
+domain_suffix_set:
+  # Muse / Meta AI
+  - muse.ai
+  - museai.com
+  - meta.ai
+  - metaaiusercontent.com
+  - metaaivm.com
+  - ecto1usercontent.com
+  - ecto1.ai
+  - meta-agents-apps.workers.dev
+  - atmeta.com
+  - llama.com
+  - llamameta.net
+  - vibes.ai
+
+  # Meta 账号 / 登录 / 通用基础设施(ins 与 Muse 共用)
+  - meta.com
+  - facebook.com
+  - facebook.net
+  - fb.com
+  - fb.me
+  - fbcdn.com
+  - fbcdn.net
+  - fbsbx.com
+  - fbsbx.net
+  - tfbnw.net
+  - accountkit.com
+
+  # WhatsApp
+  - whatsapp.com
+  - whatsapp.net
+  - whatsapp.biz
+  - wa.me
+
+  # Instagram
+  - instagram.com
+  - cdninstagram.com
+  - igcdn.com
+  - ig.me
+  - instagr.am
+
+ip_cidr_set:
+  # Meta 自有 IPv4 段(仅兜底 App 直连 IP 的流量,域名规则优先命中)
+  - 31.13.24.0/21
+  - 31.13.64.0/18
+  - 45.64.40.0/22
+  - 57.144.0.0/14
+  - 66.220.144.0/20
+  - 69.63.176.0/20
+  - 69.171.224.0/19
+  - 74.119.76.0/22
+  - 102.132.96.0/20
+  - 103.4.96.0/22
+  - 129.134.0.0/17
+  - 157.240.0.0/17
+  - 157.240.192.0/18
+  - 163.70.128.0/17
+  - 173.252.64.0/18
+  - 179.60.192.0/22
+  - 185.60.216.0/22
+  - 185.89.216.0/22
+  - 204.15.20.0/22
+
+ip_cidr6_set:
+  - "2620:0:1c00::/40"
+  - "2a03:2880::/32"
+
+asn_set:
+  - "32934"
