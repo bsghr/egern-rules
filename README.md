@@ -9,6 +9,7 @@
 | 文件 | 覆盖 | 说明 |
 | --- | --- | --- |
 | `rules/Instagram-Muse.yaml` | Instagram + Muse + WhatsApp | 替代 Repcz Facebook.yaml + VPSDance meta-ai.yaml 两条现成规则 |
+| `rules/OpenAI.yaml` | ChatGPT / OpenAI / Sora | 精简版:不整域劫持 auth0/stripe/sentry/intercom,补 WorkOS 登录域名 |
 
 ## Instagram-Muse.yaml
 
