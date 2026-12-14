@@ -1,0 +1,34 @@
+# NAME: OpenAI (Egern)
+# 覆盖: ChatGPT、OpenAI API、Sora 及登录/静态/文件域名
+# 设计: 后缀为主;只收 OpenAI 自有域名与登录必需的精确第三方域名,
+#       不整域劫持 auth0.com / stripe.com / sentry.io / intercom.io
+#       (Repcz 版的问题:所有用这些服务的网站都被连带走 US 出口),
+#       补上 Repcz 版缺的 WorkOS 登录域名。
+# 来源: Repcz/Tool Egern OpenAI.yaml、OpenAI 官方网络建议域名清单,
+#       经人工精简,2026-12-14 整理。
+# 用法: 在 Egern 配置 rules 中引用本文件 raw 直链,指向 US 策略组:
+#   rules:
+#     - rule_set:
+#         match: "https://raw.githubusercontent.com/bsghr/egern-rules/main/rules/OpenAI.yaml"
+#         policy: US
+#         update_interval: 86400
+
+no_resolve: true
+
+domain_set:
+  # 登录 / 验证(精确域名,不整域劫持第三方)
+  - cdn.workos.com
+  - forwarder.workos.com
+  - setup.workos.com
+  - challenges.cloudflare.com
+  - client-api.arkoselabs.com
+  - events.statsigapi.net
+
+domain_suffix_set:
+  - chatgpt.com
+  - openai.com
+  - oaistatic.com
+  - oaiusercontent.com
+  - oaistatsig.com
+  - openaimerge.com
+  - sora.com
