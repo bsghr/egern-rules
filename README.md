@@ -40,5 +40,4 @@ rules:
 
 - 上游参考：Repcz/Tool（Egern Facebook.yaml）、VPSDance/ai-proxy-rules
   （meta-ai.yaml）、MetaCubeX/meta-rules-dat（geosite:meta）
-- GitHub Actions 在每次推送和每周一自动校验 `rules/` 下全部 YAML 的
-  格式、重复条目与 CIDR 合法性
+- 每次推送前本地校验格式、重复条目与 CIDR 合法性
