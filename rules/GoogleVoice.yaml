@@ -1,0 +1,30 @@
+# NAME: GoogleVoice (Egern)
+# 覆盖: Google Voice 网页/App 与通话信令、媒体域名,与 anywhere-rules 对齐
+# 设计: 只收 Voice 专属域名与官方媒体 IP 段,不整域劫持
+#       google.com / googleapis.com / gstatic.com 等 Google 通用域名;
+#       登录与通用 API 走默认出口即可。
+# 注意: 通话走 WebRTC/STUN,若 Egern 有 WebRTC 拒绝规则排在前面,
+#       通话可能受影响,短信不受影响。
+# 来源: Google Workspace Voice 连接要求官方清单,2026-12-17 整理。
+# 用法: 在 Egern 配置 rules 中引用本文件 raw 直链,指向 SJC 策略组:
+#   rules:
+#     - rule_set:
+#         match: "https://raw.githubusercontent.com/bsghr/egern-rules/main/rules/GoogleVoice.yaml"
+#         policy: SJC
+#         update_interval: 86400
+
+no_resolve: true
+
+domain_set:
+  - voice.google.com
+  - stun.l.google.com
+
+domain_suffix_set:
+  - telephony.goog
+
+ip_cidr_set:
+  - 74.125.39.0/24
+  - 74.125.250.129/32
+
+ip_cidr6_set:
+  - 2001:4860:4864:2::/64
