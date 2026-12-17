@@ -12,6 +12,7 @@
 | `rules/OpenAI.yaml` | ChatGPT / OpenAI / Sora | 精简版:不整域劫持 auth0/stripe/sentry/intercom,补 WorkOS 登录域名 |
 | `rules/Lan.yaml` | 局域网 / 私有地址 | 与 anywhere-rules 的 Lan 对齐,含华硕路由器域名 asus.com / asusrouter.com,指向 DIRECT |
 | `rules/Talkatone.yaml` | Talkatone | 与 anywhere-rules 的 Talkatone 对齐,剔除夹带的广告/统计域名,指向 SJC |
+| `rules/GoogleVoice.yaml` | Google Voice | 与 anywhere-rules 的 GoogleVoice 对齐,只收 Voice 专属域名与媒体 IP 段,指向 SJC |
 
 ## Instagram-Muse.yaml
 
