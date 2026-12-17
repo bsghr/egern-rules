@@ -10,6 +10,7 @@
 | --- | --- | --- |
 | `rules/Instagram-Muse.yaml` | Instagram + Muse + WhatsApp | 替代 Repcz Facebook.yaml + VPSDance meta-ai.yaml 两条现成规则 |
 | `rules/OpenAI.yaml` | ChatGPT / OpenAI / Sora | 精简版:不整域劫持 auth0/stripe/sentry/intercom,补 WorkOS 登录域名 |
+| `rules/Lan.yaml` | 局域网 / 私有地址 | 与 anywhere-rules 的 Lan 对齐,含华硕路由器域名 asus.com / asusrouter.com,指向 DIRECT |
 
 ## Instagram-Muse.yaml
 
@@ -26,14 +27,14 @@ meta-agents-apps.workers.dev）。
 - 不收 Stripe、Google Fonts 等全网通用服务域名
 - IP/ASN 只做兜底（App 直连 IP 时），域名规则优先命中
 
-使用：在 Egern 配置的 `rules:` 中引用，指向 LAX 策略组（默认代理走 FRA
-时，本规则保证 ins、Muse 与 WhatsApp 统一走 LAX 出口）：
+使用：在 Egern 配置的 `rules:` 中引用，指向 SJC 策略组（默认代理走 FRA
+时，本规则保证 ins、Muse 与 WhatsApp 统一走 SJC 出口）：
 
 ```yaml
 rules:
   - rule_set:
       match: "https://raw.githubusercontent.com/bsghr/egern-rules/main/rules/Instagram-Muse.yaml"
-      policy: LAX
+      policy: SJC
       update_interval: 86400
 ```
 
