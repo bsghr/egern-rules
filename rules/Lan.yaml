@@ -1,0 +1,39 @@
+# NAME: Lan (Egern)
+# 覆盖: 局域网 / 私有地址直连,与 anywhere-rules 的 Lan 内容对齐
+# 设计: 私有网段 + 本地域名后缀;含华硕路由器管理域名
+#       asus.com / asusrouter.com,避免进路由器时落到默认代理。
+# 注意: asusrouter.com 是路由器本地域名,公网 DNS 无记录,
+#       还需在 Egern DNS hosts 中映射 www.asusrouter.com 到路由器内网 IP。
+# 来源: Repcz/Tool Egern Lan.yaml,经补充,2026-12-17 整理。
+# 用法: 在 Egern 配置 rules 中引用本文件 raw 直链,指向 DIRECT:
+#   rules:
+#     - rule_set:
+#         match: "https://raw.githubusercontent.com/bsghr/egern-rules/main/rules/Lan.yaml"
+#         policy: DIRECT
+#         update_interval: 86400
+
+domain_suffix_set:
+  - local
+  - home.arpa
+  - lan
+  - asus.com
+  - asusrouter.com
+
+ip_cidr_set:
+  - 0.0.0.0/8
+  - 10.0.0.0/8
+  - 100.64.0.0/10
+  - 127.0.0.0/8
+  - 169.254.0.0/16
+  - 172.16.0.0/12
+  - 192.168.0.0/16
+  - 198.18.0.0/15
+  - 224.0.0.0/4
+  - 240.0.0.0/4
+
+ip_cidr6_set:
+  - ::1/128
+  - 100::/64
+  - fc00::/7
+  - fe80::/10
+  - ff00::/8
