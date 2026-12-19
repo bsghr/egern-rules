@@ -15,6 +15,12 @@
 | `rules/GoogleVoice.yaml` | Google Voice | 与 anywhere-rules 的 GoogleVoice 对齐,只收 Voice 专属域名与媒体 IP 段,指向 SJC |
 | `rules/Tencent.yaml` | 微信 / 企业微信 / QQ | 腾讯系直连,含 qpic.cn / qlogo.cn 与微信长连接 IP 段,指向 DIRECT,放在 Reject 之后 |
 | `rules/Douyin.yaml` | 抖音 | 抖音核心域名与字节系 CDN 直连,指向 DIRECT,放在 Reject 之后 |
+| `rules/AppleDirect.yaml` | Apple 中国区 | Apple 国内直连,指向 DIRECT,放在 AppleProxy 之前,与 anywhere-rules 对齐 |
+| `rules/AppleProxy.yaml` | Apple 代理 | Apple 其余流量,指向 US,放在 AppleDirect 之后,与 anywhere-rules 对齐 |
+| `rules/Telegram.yaml` | Telegram | Telegram 域名与 IP 段,指向 US |
+| `rules/Spotify.yaml` | Spotify | Spotify 域名,指向对应地区策略组 |
+| `rules/YouTube.yaml` | YouTube | YouTube 域名,指向对应地区策略组 |
+| `rules/Twitter.yaml` | Twitter / X | Twitter / X 域名与 IP 段,指向 US |
 
 ## Instagram-Muse.yaml
 
