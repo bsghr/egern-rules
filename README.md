@@ -13,6 +13,8 @@
 | `rules/Lan.yaml` | 局域网 / 私有地址 | 与 anywhere-rules 的 Lan 对齐,含华硕路由器域名 asus.com / asusrouter.com,指向 DIRECT |
 | `rules/Talkatone.yaml` | Talkatone | 与 anywhere-rules 的 Talkatone 对齐,剔除夹带的广告/统计域名,指向 SJC |
 | `rules/GoogleVoice.yaml` | Google Voice | 与 anywhere-rules 的 GoogleVoice 对齐,只收 Voice 专属域名与媒体 IP 段,指向 SJC |
+| `rules/Tencent.yaml` | 微信 / 企业微信 / QQ | 腾讯系直连,含 qpic.cn / qlogo.cn 与微信长连接 IP 段,指向 DIRECT,放在 Reject 之后 |
+| `rules/Douyin.yaml` | 抖音 | 抖音核心域名与字节系 CDN 直连,指向 DIRECT,放在 Reject 之后 |
 
 ## Instagram-Muse.yaml
 

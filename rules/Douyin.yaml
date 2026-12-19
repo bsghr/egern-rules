@@ -1,0 +1,29 @@
+# 规则名称: Douyin
+# 规则统计: 21
+# 抖音核心域名与字节系 CDN 直连。放在 Reject 之后、Direct 之前，
+# 指向 DIRECT，避免被 TikTok / 默认代理规则抢走。
+# 来源: Loyalsoldier direct 名单中的抖音/字节系域名核对后收录。
+
+no_resolve: true
+domain_suffix_set:
+  - amemv.com
+  - bytedance.com
+  - byteimg.com
+  - douyin.com
+  - douyincdn.com
+  - douyinliving.com
+  - douyinpay.com
+  - douyinpic.com
+  - douyinstatic.com
+  - douyinvod.com
+  - idouyinpic.com
+  - idouyinstatic.com
+  - idouyinvod.com
+  - iesdouyin.com
+  - open-douyin.com
+  - pstatp.com
+  - searchpstatp.com
+  - snssdk.com
+  - zijieapi.com
+  - zijiecdn.com
+  - zijieimg.com
