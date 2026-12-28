@@ -19,6 +19,7 @@ domain_set:
   # 登录 / 验证(精确域名,不整域劫持第三方)
   - cdn.workos.com
   - forwarder.workos.com
+  - frontend-apps-multi-region.workos.com
   - setup.workos.com
   - challenges.cloudflare.com
   - client-api.arkoselabs.com
